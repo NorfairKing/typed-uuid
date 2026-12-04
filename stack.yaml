@@ -1,9 +1,0 @@
-resolver: lts-24.16
-packages:
-- typed-uuid
-- genvalidity-typed-uuid
-
-system-ghc: true
-nix:
-  enable: false
-with-hpack: hpack

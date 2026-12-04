@@ -1,5 +1,3 @@
 .pre-commit-config.yaml
-.stack-work/
-*.yaml.lock
 result*
 dist-newstyle/
