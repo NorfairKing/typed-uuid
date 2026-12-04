@@ -5,6 +5,7 @@
     pre-commit-hooks.url = "github:cachix/pre-commit-hooks.nix";
     nixpkgs-26_05.url = "github:NixOS/nixpkgs?ref=nixos-26.05";
     nixpkgs-25_11.url = "github:NixOS/nixpkgs?ref=nixos-25.11";
+    release-to-hackage.url = "github:NorfairKing/release-to-hackage";
   };
 
   outputs =
@@ -13,6 +14,7 @@
     , nixpkgs-26_05
     , nixpkgs-25_11
     , pre-commit-hooks
+    , release-to-hackage
     }:
     let
       system = "x86_64-linux";
@@ -26,7 +28,12 @@
     in
     {
       overlays.${system} = import ./nix/overlay.nix;
-      packages.${system}.default = pkgs.typedUuidRelease;
+      packages.${system} = {
+        default = pkgs.typedUuidRelease;
+        release-to-hackage = release-to-hackage.lib.${system}.makeHackageRelease {
+          packages = pkgs.haskellPackages.typedUuidPackages;
+        };
+      };
       checks.${system} =
         let
           backwardCompatibilityCheckFor = nixpkgs:
